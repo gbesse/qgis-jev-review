@@ -20,3 +20,12 @@ The first pack routes records to `consistent`, `needs_review`, or `out_of_scope`
 This is a data-quality triage aid, not a geospatial model or regulatory determination. It does not evaluate geometry, spatial relationships or hidden attributes. Results are previewed and anchored to feature IDs so a human can inspect the source record.
 
 Independent community integration. MIT licensed and compatible with QGIS plugin distribution requirements.
+
+
+## Mise à jour / Update / Actualización
+
+Le cœur du plugin écarte les probabilités et seuils hors plage ou non finis avant le calcul de la revue.
+
+Validate finite numeric probabilities and thresholds before calculating review status.
+
+Validar probabilidades numéricas finitas y umbrales antes de calcular el estado de revisión.
