@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass
 from typing import Any
 
@@ -48,13 +49,19 @@ def build_request(features: list[FeatureRecord], fields: list[str], categories: 
 
 
 def parse_response(response: dict[str, Any], features: list[FeatureRecord], categories: list[str], threshold: float = 0.75) -> list[dict[str, Any]]:
+    error = "Confiance invalide / Invalid confidence / Confianza no válida"
+    if type(threshold) not in (int,float) or not math.isfinite(threshold) or not 0 <= threshold <= 1:
+        raise ValueError(error)
     results = []
     for index, feature in enumerate(features):
         answer = response.get("answers", {}).get(f"feature_{index}", {})
         category = answer.get("choice")
         if answer.get("type") != "choice" or category not in categories:
             raise ValueError(f"invalid answer for feature {feature.feature_id}")
-        confidence = float(answer.get("probabilities", {}).get(category, answer.get("confidence", 0)))
+        confidence = answer.get("probabilities", {}).get(category, answer.get("confidence", 0))
+        if type(confidence) not in (int,float) or not math.isfinite(confidence) or not 0 <= confidence <= 1:
+            raise ValueError(error)
+        confidence = float(confidence)
         results.append(
             {
                 "featureId": feature.feature_id,
